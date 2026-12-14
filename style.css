@@ -1,0 +1,334 @@
+*{box-sizing:border-box}
+body{position:relative;min-height:100vh;margin:0;background:#f4f7fb;color:#17324d;font:16px/24px Arial,sans-serif}
+
+/* Основная 12-колоночная сетка контейнера */
+body > header,
+.layout,
+body > footer{width:min(1200px,calc(100% - 32px));margin:auto}
+
+body > header{
+  margin-top:24px;
+  padding:24px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#0f766e,#67e8f9);
+  color:#fff;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+body > header b{display:block;font-size:36px;line-height:48px}
+body > header small{display:block;font-size:16px;line-height:24px;opacity:.95}
+#roleLabel{
+  background:#17324d;
+  color:#67e8f9;
+  padding:6px 16px;
+  border-radius:9px;
+  font-weight:bold;
+  line-height:24px;
+}
+
+/* Секционная раскладка (12 колонок) */
+.layout{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:24px;
+  padding:24px 0;
+}
+
+/* Навигация и инфо-панель на всю ширину (12 колонок) как в prototype2 */
+.layout > aside{
+  grid-column:1/-1;
+  background:#fff;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 8px 24px #17324d12;
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:12px 24px;
+  align-items:center;
+}
+#nav{
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 18px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+#nav a, #nav button{
+  background:transparent;
+  border:0;
+  padding:6px 12px;
+  border-radius:9px;
+  color:#0f766e;
+  text-decoration:none;
+  font:bold 16px/24px Arial,sans-serif;
+  cursor:pointer;
+}
+#nav a:hover, #nav button:hover,
+#nav a[aria-current="page"], #nav button.active{
+  background:#dffaf7;
+  color:#0f766e;
+}
+.layout > aside > p{
+  grid-column:1/-1;
+  margin:0;
+  font-size:14px;
+  line-height:24px;
+  color:#17324d;
+  opacity:.8;
+}
+
+/* Контентная область на 12 колонок */
+.layout > main{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:24px;
+}
+
+#guide, #notice{
+  grid-column:1/-1;
+  border-radius:16px;
+}
+#guide{
+  position:sticky;
+  top:12px;
+  z-index:20;
+  background:#17324d;
+  color:#fff;
+  padding:16px 24px;
+  box-shadow:0 12px 28px #17324d38;
+  border:2px solid #0f766e;
+}
+#notice:not(:empty){
+  background:#dffaf7;
+  color:#0f766e;
+  padding:12px 24px;
+  font-weight:bold;
+  border-left:4px solid #0f766e;
+}
+
+/* Секции F1–F8 и Тестирование — по 12 колонок */
+main > section{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:24px;
+  background:#fff;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 8px 24px #17324d12;
+}
+main > section > *{grid-column:1/-1;margin:0}
+
+/* Секционный Hero (12 колонок) для главной секции F1 */
+#F1{
+  background:#dffaf7;
+  box-shadow:none;
+}
+#F1 h1{color:#17324d}
+#F1 strong, .hero-temp{
+  font-size:56px;
+  line-height:72px;
+  color:#0f766e;
+  font-weight:bold;
+}
+
+h1{font-size:28px;line-height:24px;margin:0;color:#17324d}
+h2{font-size:22px;line-height:24px;margin:0;color:#0f766e}
+h3{font-size:18px;line-height:24px;margin:0 0 12px;color:#0f766e}
+p{margin:0;line-height:24px}
+hr{border:0;border-top:1px solid #d8e4ef;margin:0}
+
+/* Формы и поля ввода в сетке 4+4+4 */
+form{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:24px;
+  align-items:end;
+}
+form > label{
+  grid-column:span 4;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-weight:bold;
+  font-size:14px;
+  line-height:24px;
+}
+form > button{grid-column:span 4}
+
+section > label{
+  grid-column:span 6;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-weight:bold;
+  font-size:14px;
+  line-height:24px;
+}
+
+input:not([type="checkbox"]), select, textarea{
+  width:100%;
+  padding:11px 14px;
+  border:1px solid #b9d4e0;
+  border-radius:9px;
+  background:#fff;
+  color:#17324d;
+  font:16px/24px Arial,sans-serif;
+}
+input[type="checkbox"]{
+  width:18px;
+  height:18px;
+  accent-color:#0f766e;
+  vertical-align:middle;
+}
+form > label:has(input[type="checkbox"]){
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+}
+textarea{min-height:72px;resize:vertical}
+
+/* Кнопки в стиле prototype2 (CTA и основные действия) */
+button{
+  border:0;
+  border-radius:9px;
+  background:#0f766e;
+  color:#fff;
+  padding:12px 24px;
+  font:bold 16px/24px Arial,sans-serif;
+  cursor:pointer;
+  justify-self:start;
+  transition:opacity .15s;
+}
+button:hover:not(:disabled){opacity:.9}
+button:disabled{background:#94a3b8;cursor:not-allowed;opacity:.6}
+
+#mapButton, #signOut, #abort{
+  background:#17324d;
+  color:#67e8f9;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+  align-items:center;
+}
+
+/* КАРТОЧКИ 4 + 4 + 4 (12-колоночная сетка, каждая карточка span 4) */
+.cards,
+#weather,
+#history,
+#buildResult,
+#report,
+#users,
+#stations,
+#monitor,
+#analysis{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:24px;
+}
+
+/* Любой дочерний блок/карточка внутри контейнеров занимает 4 колонки (4+4+4) */
+.card,
+.cards > *,
+#weather > *,
+#buildResult > *,
+#users > *,
+#stations > *,
+#monitor > *,
+#analysis > *{
+  grid-column:span 4;
+  background:#fff;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 8px 24px #17324d12;
+}
+
+/* Если внутри контейнера выводится широкая таблица или одиночный текст — на все 12 колонок */
+#weather > table, #history > table, #buildResult > table, #report > table,
+#users > table, #stations > table, #monitor > table, #analysis > table,
+#weather > p:only-child, #history > p:only-child, #report > p:only-child{
+  grid-column:1/-1;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 24px #17324d12;
+}
+th, td{
+  padding:12px 16px;
+  text-align:left;
+  border-bottom:1px solid #e2e8f0;
+  line-height:24px;
+}
+th{background:#0f766e;color:#fff}
+
+/* Секция карты и логов (стиль CTA из prototype2) */
+.map, #logView{
+  grid-column:1/-1;
+  padding:24px;
+  border-radius:16px;
+  background:#17324d;
+  color:#fff;
+  line-height:24px;
+  overflow-x:auto;
+}
+
+/* Футер на 12 колонок */
+body > footer{
+  margin-bottom:24px;
+  padding:12px 24px;
+  border-radius:16px;
+  background:#17324d;
+  color:#fff;
+  line-height:24px;
+}
+
+/* Модульная сетка и горизонтальные линии для проверки выравнивания */
+.grid-overlay{position:fixed;inset:0;max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;pointer-events:none;z-index:5}
+.grid-overlay i{background:#f9731614;border-left:1px dashed #f9731680;border-right:1px dashed #f9731680;text-align:center;color:#c2410c;font-size:11px;font-style:normal}
+.grid-rows{position:absolute;inset:0;pointer-events:none;z-index:4;background-image:repeating-linear-gradient(to bottom,#f9731633 0 1px,transparent 1px 24px)}
+.toggle{position:fixed;right:18px;bottom:18px;z-index:10;border:0;border-radius:10px;background:#0f766e;color:#fff;padding:12px 16px;cursor:pointer;font:inherit}
+.toggle-rows{position:fixed;right:18px;bottom:70px;z-index:10;border:0;border-radius:10px;background:#c2410c;color:#fff;padding:12px 16px;cursor:pointer;font:inherit}
+.hidden,[hidden]{display:none!important}
+
+/* Адаптив для мобильных (шаг 16px, карточки в 1 колонку) */
+@media(max-width:767px){
+  body{font-size:14px;line-height:16px}
+  body > header{margin-top:16px;padding:16px;gap:16px}
+  body > header b{font-size:24px;line-height:32px}
+  body > header small{font-size:14px;line-height:16px}
+  .layout, .layout > main, main > section, form,
+  .cards, #weather, #history, #buildResult, #report, #users, #stations, #monitor, #analysis{
+    gap:16px;
+  }
+  .layout{padding:16px 0}
+  .layout > aside, main > section, .card, .cards > *, #weather > *, #buildResult > *, #users > *, #stations > *, #monitor > *, #analysis > *, .map, #logView{
+    padding:16px;
+  }
+  #guide{top:8px;padding:12px 16px}
+  form > label, form > button, section > label,
+  .card, .cards > *, #weather > *, #buildResult > *, #users > *, #stations > *, #monitor > *, #analysis > *{
+    grid-column:1/-1;
+  }
+  h1{font-size:20px;line-height:16px}
+  h2{font-size:18px;line-height:16px}
+  h3{font-size:16px;line-height:16px;margin-bottom:8px}
+  button{padding:8px 16px;font-size:14px;line-height:16px}
+  body > footer{margin-bottom:16px;padding:8px 16px;line-height:16px}
+  .grid-rows{background-image:repeating-linear-gradient(to bottom,#f9731633 0 1px,transparent 1px 16px)}
+}

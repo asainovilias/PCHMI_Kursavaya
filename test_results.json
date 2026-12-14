@@ -1,0 +1,96 @@
+{
+  "kind": "reproducible_demonstration_not_human_study",
+  "browser": "159.0.8154.6",
+  "technical_pause_ms": 80,
+  "checks": [
+    {
+      "check": "S1: прогноз на три дня, карта, завершение",
+      "passed": true
+    },
+    {
+      "check": "S2: история за 7 дней и CSV",
+      "passed": true
+    },
+    {
+      "check": "Расчёт без загрузки заблокирован",
+      "passed": true
+    },
+    {
+      "check": "S3: поправка сохранена, шесть шагов пройдены",
+      "passed": true
+    },
+    {
+      "check": "S4: отчёт по двум регионам",
+      "passed": true
+    },
+    {
+      "check": "S5: новый пользователь и права сохранены",
+      "passed": true
+    },
+    {
+      "check": "S6: сервис online",
+      "passed": true
+    },
+    {
+      "check": "Повторный логин отклонён",
+      "passed": true
+    },
+    {
+      "check": "Неизвестный город отклонён",
+      "passed": true
+    },
+    {
+      "check": "Обратный интервал отклонён",
+      "passed": true
+    },
+    {
+      "check": "Пользователь не открывает F4",
+      "passed": true
+    },
+    {
+      "check": "Python JSONL и CSV дают одинаковый анализ",
+      "passed": true
+    },
+    {
+      "check": "Python и JS: одинаковые сценарии и длительности",
+      "passed": true
+    },
+    {
+      "check": "Нет двойного учёта итогового времени",
+      "passed": true
+    },
+    {
+      "check": "Шесть успешных сценариев, один прерван, один незавершён",
+      "passed": true
+    },
+    {
+      "check": "UI импорт jsonl",
+      "passed": true
+    },
+    {
+      "check": "UI импорт csv",
+      "passed": true
+    },
+    {
+      "check": "Экспорт интерфейса читается анализатором",
+      "passed": true
+    },
+    {
+      "check": "CSV с кавычками/запятыми/переносами",
+      "passed": true
+    },
+    {
+      "check": "Анализатор отклоняет плохую схему",
+      "passed": true
+    },
+    {
+      "check": "Мобильная ширина без горизонтального скролла",
+      "passed": true
+    },
+    {
+      "check": "Нет JavaScript исключений",
+      "passed": true
+    }
+  ],
+  "js_errors": []
+}

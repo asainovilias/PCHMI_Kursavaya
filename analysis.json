@@ -1,0 +1,228 @@
+{
+  "events": 96,
+  "runs": [
+    {
+      "session": "25045858-f087-4e78-9d3d-d91162d6188a",
+      "scenario": "S1",
+      "source": "reproducible_browser_demo",
+      "status": "success",
+      "expected_steps": 3,
+      "duration_ms": 358,
+      "failures": 0,
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate_F1",
+          "result": "success",
+          "duration_ms": 99
+        },
+        {
+          "step": 2,
+          "action": "show_forecast",
+          "result": "success",
+          "duration_ms": 135
+        },
+        {
+          "step": 3,
+          "action": "show_map",
+          "result": "success",
+          "duration_ms": 124
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session": "4cc918d6-8aba-4143-b9f9-5488cfdcd0bc",
+      "scenario": "S2",
+      "source": "reproducible_browser_demo",
+      "status": "success",
+      "expected_steps": 3,
+      "duration_ms": 405,
+      "failures": 0,
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate_F2",
+          "result": "success",
+          "duration_ms": 132
+        },
+        {
+          "step": 2,
+          "action": "show_history",
+          "result": "success",
+          "duration_ms": 137
+        },
+        {
+          "step": 3,
+          "action": "export_history",
+          "result": "success",
+          "duration_ms": 134
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session": "977cba8d-4d65-48be-a03b-3f024e1797fd",
+      "scenario": "S3",
+      "source": "reproducible_browser_demo",
+      "status": "success",
+      "expected_steps": 6,
+      "duration_ms": 793,
+      "failures": 0,
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate_F3",
+          "result": "success",
+          "duration_ms": 123
+        },
+        {
+          "step": 2,
+          "action": "load_data",
+          "result": "success",
+          "duration_ms": 134
+        },
+        {
+          "step": 3,
+          "action": "calculate_forecast",
+          "result": "success",
+          "duration_ms": 132
+        },
+        {
+          "step": 4,
+          "action": "save_forecast",
+          "result": "success",
+          "duration_ms": 134
+        },
+        {
+          "step": 5,
+          "action": "make_report",
+          "result": "success",
+          "duration_ms": 135
+        },
+        {
+          "step": 6,
+          "action": "export_report",
+          "result": "success",
+          "duration_ms": 134
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session": "a911e5f4-a4a4-4148-a5ed-b687749ef549",
+      "scenario": "S4",
+      "source": "reproducible_browser_demo",
+      "status": "success",
+      "expected_steps": 3,
+      "duration_ms": 431,
+      "failures": 0,
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate_F3",
+          "result": "success",
+          "duration_ms": 126
+        },
+        {
+          "step": 2,
+          "action": "make_report",
+          "result": "success",
+          "duration_ms": 166
+        },
+        {
+          "step": 3,
+          "action": "export_report",
+          "result": "success",
+          "duration_ms": 137
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session": "40cf0bf7-9bb4-4967-b60c-53e4a6df9e36",
+      "scenario": "S5",
+      "source": "reproducible_browser_demo",
+      "status": "success",
+      "expected_steps": 2,
+      "duration_ms": 334,
+      "failures": 0,
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate_F4",
+          "result": "success",
+          "duration_ms": 131
+        },
+        {
+          "step": 2,
+          "action": "add_user",
+          "result": "success",
+          "duration_ms": 202
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session": "da91eda2-1b73-497f-9f02-17ea6d398ab4",
+      "scenario": "S6",
+      "source": "reproducible_browser_demo",
+      "status": "success",
+      "expected_steps": 3,
+      "duration_ms": 400,
+      "failures": 0,
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate_F6",
+          "result": "success",
+          "duration_ms": 133
+        },
+        {
+          "step": 2,
+          "action": "view_monitor",
+          "result": "success",
+          "duration_ms": 134
+        },
+        {
+          "step": 3,
+          "action": "restart_service",
+          "result": "success",
+          "duration_ms": 132
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session": "5bd6ca3c-731b-4a3a-a3d3-dfd18cd7b415",
+      "scenario": "S1",
+      "source": "reproducible_browser_demo",
+      "status": "aborted",
+      "expected_steps": 3,
+      "duration_ms": 135,
+      "failures": 0,
+      "steps": [
+        {
+          "step": 1,
+          "action": "",
+          "result": "aborted",
+          "duration_ms": 133
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session": "2ca8fe20-6a1b-4356-b8b2-6a65d60f1375",
+      "scenario": "S2",
+      "source": "reproducible_browser_demo",
+      "status": "incomplete",
+      "expected_steps": 3,
+      "duration_ms": null,
+      "failures": 0,
+      "steps": [],
+      "warnings": [
+        "Незавершённый шаг 1"
+      ]
+    }
+  ]
+}

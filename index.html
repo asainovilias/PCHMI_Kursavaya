@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Метео • Лабораторная 7 (UI-метрики)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-overlay hidden" id="grid"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div>
+<div class="grid-rows hidden" id="gridRows"></div>
+<button type="button" class="toggle" id="toggle">Показать направляющие</button>
+<button type="button" class="toggle-rows" id="toggleRows">Показать линии</button>
+
+<header><div><b>МЕТЕО / лаборатория</b><small>Учебный прототип · Лабораторная работа №6 (тестирование и таймер)</small></div><span id="roleLabel"></span></header>
+<div class="layout"><aside><nav id="nav" aria-label="Основная навигация"></nav><p>Данные сохраняются только в этом браузере. Это не реальная система авторизации и не научная модель прогноза.</p></aside><main>
+<div id="guide" class="card" hidden></div><div id="notice" role="status" aria-live="polite"></div>
+<section id="F1" class="hero"><h1>F1. Погода и прогноз</h1><form id="weatherForm"><label>Город<input id="city" list="cities" value="Уфа" required></label><datalist id="cities"><option>Уфа</option><option>Казань</option><option>Москва</option></datalist><label>Период<select id="days"><option>1</option><option selected>3</option><option>7</option></select></label><label>Температура<select id="units"><option value="C">°C</option><option value="F">°F</option></select></label><button>Показать прогноз</button></form><div id="weather" class="cards"></div><button id="mapButton">Карта осадков</button><div id="map" hidden class="map">Условная карта осадков (не географическая)<br>Москва: 1 мм — Казань: 2 мм — Уфа: 3 мм</div></section>
+<section id="F2" hidden><h1>F2. Исторические данные</h1><form id="historyForm"><label>Регион<select id="historyCity"><option>Уфа</option><option>Казань</option><option>Москва</option></select></label><label>С<input type="date" id="from" value="2026-10-01" required></label><label>По<input type="date" id="to" value="2026-10-07" required></label><button>Показать историю</button></form><div id="history" class="cards"></div><button id="historyCSV" disabled>История в CSV</button></section>
+<section id="F3" hidden><h1>F3. Построение прогноза и отчёт</h1><p>Расчёт: линейный учебный ряд, не метеорологическая модель. После смены параметров загрузите данные заново.</p><label>Регион<select id="buildCity"><option>Уфа</option><option>Казань</option><option>Москва</option></select></label><label>Дней<select id="buildDays"><option>3</option><option>7</option></select></label><div class="actions"><button id="loadData">Загрузить данные станций</button><button id="calculate" disabled>Рассчитать прогноз</button></div><div id="buildResult" class="cards"></div><label>Поправка температуры, °C<input id="correction" type="number" min="-10" max="10" value="0" step="0.5"></label><button id="saveForecast" disabled>Сохранить прогноз</button><hr><h2>Климатический отчёт</h2><form id="reportForm"><label>С<input type="date" id="reportFrom" value="2026-01-01" required></label><label>По<input type="date" id="reportTo" value="2026-12-31" required></label><label>Регионы (Ctrl для нескольких)<select id="reportCities" multiple><option selected>Уфа</option><option>Казань</option><option>Москва</option></select></label><label>Показатель<select id="metric"><option>Средняя температура</option><option>Отклонение от нормы</option></select></label><button>Сформировать отчёт</button></form><div id="report" class="cards"></div><button id="reportCSV" disabled>Отчёт в CSV</button><button id="printReport" disabled>Печать / сохранить PDF</button></section>
+<section id="F4" hidden><h1>F4. Пользователи и права</h1><div id="users" class="cards"></div><h2>Добавление сотрудника</h2><form id="userForm"><label>Логин<input id="login" required pattern="[a-zA-Z0-9_]{3,30}" autocomplete="off"></label><label>Ф.И.О.<input id="fullName" required maxlength="100"></label><label>Учебный пароль (не сохраняется)<input id="password" type="password" minlength="6" required autocomplete="new-password"></label><label>Роль<select id="newRole"><option value="meteorologist">Метеоролог</option><option value="user">Пользователь</option><option value="admin">Администратор</option></select></label><label><input type="checkbox" id="rightBuild" checked> Построение прогнозов</label><label><input type="checkbox" id="rightExport" checked> Экспорт</label><button>Добавить пользователя</button></form></section>
+<section id="F5" hidden><h1>F5. Метеостанции и контент</h1><div id="stations" class="cards"></div><form id="stationForm"><label>Название станции<input id="stationName" required maxlength="60"></label><button>Добавить станцию</button></form><label>Справочное сообщение<textarea id="contentText">Данные станции Уфа-01 требуют проверки.</textarea></label><button id="saveContent">Сохранить контент</button></section>
+<section id="F6" hidden><h1>F6. Мониторинг</h1><button id="refreshMonitor">Обновить мониторинг</button><div id="monitor" class="cards"></div><button id="restart">Перезапустить сбор данных</button><button id="backup">Резервная копия учебных данных</button></section>
+<section id="F7" hidden><h1>F7. Авторизация и профиль</h1><p>Выбор роли имитирует вход для демонстрации. Настоящие пароли не вводить. Проверки ролей выполняются на клиенте, обходятся через инструменты разработчика и не обеспечивают безопасность.</p><label>Демонстрационная роль<select id="role"><option value="user">Пользователь</option><option value="meteorologist">Метеоролог</option><option value="admin">Администратор</option></select></label><button id="signIn">Войти в демонстрационный профиль</button><button id="signOut">Выйти (роль пользователя)</button></section>
+<section id="F8" hidden><h1>F8. Справка</h1><p>Выберите роль в F7. Обычному пользователю доступны F1–F2; метеорологу также F3; администратору F4–F6. F7, F8 и тестирование доступны всем.</p><p>Для фиксации времени откройте «Тестирование», укажите код испытуемого, запустите отдельный сценарий или нажмите «Пройти полное тестирование» для последовательного прохождения всех сценариев S1–S6 с обнулением таймера перед каждым сценарием и автоскачиванием логов.</p><p>Для анализа сохранённого JSONL/CSV выберите файл в тестировании. Логи не содержат значений полей и паролей. CSV предназначен для UTF-8 и содержит заголовок.</p></section>
+<section id="tests" hidden>
+  <h1>Тестирование и хронометраж (ЛР №6)</h1>
+  <p>Укажите идентификатор испытуемого и запустите отдельный сценарий или полное тестирование (S1–S6 подряд). Секундомер обнуляется и запускается заново для каждого сценария, а по завершении полного цикла логи автоматически скачиваются.</p>
+  <div class="actions">
+    <label style="min-width:220px">Код испытуемого<input id="participantId" value="Испытуемый 1" placeholder="Например: P01"></label>
+    <div id="liveTimerBox" style="padding:12px 20px;border-radius:12px;background:#17324d;color:#67e8f9;font-weight:bold;font-size:20px;font-variant-numeric:tabular-nums">Таймер: <span id="liveTimer">0.000</span> с</div>
+    <button id="runFullSuite" style="background:#047857">Пройти полное тестирование</button>
+  </div>
+  <div id="scenarioButtons" class="cards"></div>
+  <div class="actions">
+    <button id="abort">Прервать сценарий</button>
+    <button id="clearLogs" style="background:#991b1b">Очистить журнал</button>
+    <button id="exportJSONL">Экспорт JSONL</button>
+    <button id="exportCSV">Экспорт CSV</button>
+    <button id="analyzeCurrent">Анализ текущих логов</button>
+  </div>
+  <label>Анализ файла JSONL / CSV<input type="file" id="logFile" accept=".jsonl,.csv"></label>
+  <button id="exportAnalysis">Экспорт анализа JSON</button>
+  <div id="analysis" class="cards"></div>
+  <h2>Последние события</h2>
+  <pre id="logView"></pre>
+</section>
+</main></div><footer>ПЧМИ • Асаинов И. А. • ИВТ-ПО-202Б • 2026</footer>
+<script src="app.js"></script>
+<script src="ux-metrics.js"></script>
+<script src="ui-metrics.js"></script>
+<script>
+(function () {
+  var btnCols = document.getElementById('toggle');
+  var gridCols = document.getElementById('grid');
+  btnCols.addEventListener('click', function () {
+    var hidden = gridCols.classList.toggle('hidden');
+    btnCols.textContent = hidden ? 'Показать направляющие' : 'Скрыть направляющие';
+  });
+
+  var btnRows = document.getElementById('toggleRows');
+  var gridRows = document.getElementById('gridRows');
+  btnRows.addEventListener('click', function () {
+    var hidden = gridRows.classList.toggle('hidden');
+    btnRows.textContent = hidden ? 'Показать линии' : 'Скрыть линии';
+  });
+})();
+</script>
+</body></html>
